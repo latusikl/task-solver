@@ -1,0 +1,13 @@
+{
+  "name": "investigator-agent",
+  "short_description": "General purpose agent for investigation and solving part of the tasks. Use the agent to delegate parts of the work to be done or to perform additional activities and analysis.",
+  "tool_names": [
+    "wait-tool",
+    "json-fetch",
+    "web-scrape-tool",
+    "web-search-tool"
+  ],
+  "ai_model": "google/gemini-3.5-flash",
+  "operations_limit": 20,
+  "subagent_allowed": true
+}

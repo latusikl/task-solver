@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="8" fill="#000"/>
+
+  <!-- subtle scanline backdrop -->
+  <g opacity="0.18">
+    <rect x="0" y="0"  width="64" height="1" fill="#00ff66"/>
+    <rect x="0" y="8"  width="64" height="1" fill="#00ff66"/>
+    <rect x="0" y="16" width="64" height="1" fill="#00ff66"/>
+    <rect x="0" y="24" width="64" height="1" fill="#00ff66"/>
+    <rect x="0" y="32" width="64" height="1" fill="#00ff66"/>
+    <rect x="0" y="40" width="64" height="1" fill="#00ff66"/>
+    <rect x="0" y="48" width="64" height="1" fill="#00ff66"/>
+    <rect x="0" y="56" width="64" height="1" fill="#00ff66"/>
+  </g>
+
+  <!-- ninja head + hood silhouette -->
+  <path d="M16 26
+           C16 17, 24 11, 32 11
+           C40 11, 48 17, 48 26
+           L48 30
+           L52 32
+           L48 34
+           L48 40
+           C48 48, 41 54, 32 54
+           C23 54, 16 48, 16 40
+           L16 34
+           L12 32
+           L16 30 Z"
+        fill="#0a3" stroke="#00ff66" stroke-width="1.5" stroke-linejoin="round"/>
+
+  <!-- mask band across the eyes -->
+  <rect x="14" y="28" width="36" height="8" fill="#000"/>
+
+  <!-- glowing ninja eyes -->
+  <ellipse cx="25" cy="32" rx="3" ry="2" fill="#00ff66"/>
+  <ellipse cx="39" cy="32" rx="3" ry="2" fill="#00ff66"/>
+  <ellipse cx="25" cy="32" rx="1.2" ry="0.9" fill="#6dffa1"/>
+  <ellipse cx="39" cy="32" rx="1.2" ry="0.9" fill="#6dffa1"/>
+
+  <!-- shuriken in the corner -->
+  <g transform="translate(50 14) rotate(20)">
+    <path d="M0 -6 L1.5 -1.5 L6 0 L1.5 1.5 L0 6 L-1.5 1.5 L-6 0 L-1.5 -1.5 Z"
+          fill="#00ffd0" stroke="#000" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="1" fill="#000"/>
+  </g>
+</svg>

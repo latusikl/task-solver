@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>// COMMAND CENTER</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Major+Mono+Display&family=Bitcount+Prop+Single:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"/>
+    <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<header id="hud">
+    <span class="brand"><span class="brand-slash">//</span> COMMAND CENTER</span>
+    <span class="hud-group">
+        <span class="hud-label">SESSION</span>
+        <span id="session-timer">00:00</span>
+    </span>
+    <span class="hud-group">
+        <span class="hud-label">TOKENS</span>
+        <span id="token-stats">prompt: 0 · completion: 0 · total: 0 · calls: 0</span>
+    </span>
+    <span class="hud-group">
+        <span class="hud-label">STATUS</span>
+        <span id="status-led" data-state="idle"><span class="led-dot" aria-hidden="true"></span><span class="led-text">IDLE</span></span>
+    </span>
+    <button type="button" id="mute-btn" class="mute-btn" aria-pressed="false" title="Toggle audio mute">
+        <span class="mute-icon" aria-hidden="true">&#9654;</span>
+        <span class="mute-label">MUTE</span>
+    </button>
+</header>
+
+<main>
+    <aside id="agents-panel" class="panel">
+        <h2>// AGENTS</h2>
+        <ul id="agents-list" class="agents-list">
+            <li class="agents-empty">loading...</li>
+        </ul>
+    </aside>
+
+    <section id="stream-panel" class="panel">
+        <div id="event-log" class="event-log">
+            <div class="log-empty">// awaiting...</div>
+        </div>
+        <form id="task-form" class="composer" autocomplete="off">
+            <div class="composer__head">
+                <label for="task-input" class="prompt-label">> Your input</label>
+                <span class="composer__hint">
+                    <kbd>Ctrl</kbd>+<kbd>Enter</kbd> send · <span id="char-count">0</span> chars
+                </span>
+            </div>
+            <textarea id="task-input"
+                      rows="6"
+                      placeholder="describe the task..."
+                      required
+                      spellcheck="false"></textarea>
+            <div class="form-actions">
+                <button type="submit" id="start-btn" class="btn-primary">RUN</button>
+                <button type="button" id="cancel-btn" disabled>ABORT (Ctrl+C)</button>
+            </div>
+        </form>
+    </section>
+
+    <aside id="controls-panel" class="panel">
+        <section class="filters-section" data-collapsed="true">
+            <button type="button" class="filters-section__head" id="filters-toggle"
+                    aria-expanded="false" aria-controls="event-filters">
+                <span class="filters-section__chevron" aria-hidden="true">▸</span>
+                <span class="filters-section__title">// FILTERS</span>
+            </button>
+            <fieldset id="event-filters" class="filters"></fieldset>
+        </section>
+        <h2 class="section-h">// HOTKEYS</h2>
+        <ul class="hotkeys">
+            <li><kbd>Ctrl</kbd>+<kbd>C</kbd> abort active / discard paused session</li>
+            <li><kbd>Ctrl</kbd>+<kbd>Enter</kbd> execute task / send reply</li>
+        </ul>
+        <h2 class="section-h">// PLAN</h2>
+        <section id="plan-panel" class="plan-panel" data-state="empty">
+            <div class="plan-meta">
+                <span class="plan-byline" id="plan-byline" hidden></span>
+                <span class="plan-progress-text" id="plan-progress-text"></span>
+                <span class="plan-progress-bar" id="plan-progress-bar" aria-hidden="true"></span>
+            </div>
+            <ol id="plan-steps" class="plan-steps"></ol>
+            <div class="plan-empty">// no plan</div>
+            <div class="plan-updated" id="plan-updated"></div>
+        </section>
+    </aside>
+</main>
+
+<aside id="transport-log" class="transport-log" data-collapsed="true" aria-label="Transport log">
+    <button type="button" class="transport-log__head" id="transport-toggle" aria-expanded="false">
+        <span class="transport-log__chevron" aria-hidden="true">▸</span>
+        <span class="transport-log__title">TRANSPORT</span>
+        <span class="transport-log__peek" id="transport-peek">// idle</span>
+        <span class="transport-log__dot" id="transport-dot" data-state="idle" aria-hidden="true"></span>
+    </button>
+    <ul class="transport-log__list" id="transport-list" role="log" aria-live="polite"></ul>
+</aside>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

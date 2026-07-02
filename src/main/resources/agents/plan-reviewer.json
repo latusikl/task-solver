@@ -1,0 +1,8 @@
+{
+  "name": "plan-reviewer",
+  "short_description": "Agent with expertise in creating and reviewing plans for solving the planned tasks. The agent should be provided with a task context, relevant information and proposed plan. Agent doesn't know the details of the task or the tools that you have.",
+  "tool_names": [],
+  "ai_model": "google/gemini-3.5-flash",
+  "operations_limit": 1,
+  "subagent_allowed": true
+}

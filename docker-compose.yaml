@@ -1,0 +1,13 @@
+version: "3.9"
+services:
+  postgres-db:
+    image: postgres:18
+    container_name: tasksovler-postgres
+    restart: always
+    shm_size: 128mb
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+    ports:
+      - "5432:5432"
