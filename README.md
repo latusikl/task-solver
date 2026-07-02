@@ -75,7 +75,7 @@ Tools are created as part of the bean post-processing using the dynamic proxy to
 - Error handling
 - Tools are registered Spring Beans to allow dependency injection
 
-For more details, please check the `pl.latusikl.tasksolver.tools.api` package.
+For more details, please check the [pl.latusikl.tasksolver.tools.api](src/main/java/pl/latusikl/tasksolver/tools/api) package.
 
 #### Sample tool definition
 
@@ -114,7 +114,7 @@ public class FirecrawlWebScrapeTool implements AnnotationDrivenTool<FirecrawlWeb
 
 ### Agentic Loop
 
-Please check the [pl.latusikl.tasksolver.agent.service.instance](main/src/main/java/pl/latusikl/tasksolver/agent/service/instance) package.
+Please check the [pl.latusikl.tasksolver.agent.service.instance](src/main/java/pl/latusikl/tasksolver/agent/service/instance) package.
 
 ### Missing features
 It is a pet project, so there will always be some, including but not limited to:
