@@ -123,3 +123,4 @@ It is a pet project, so there will always be some, including but not limited to:
 - Embeddings, e.g. using pgvector
 - Sandboxed filesystem/bash
 - MCP servers integration (e.g. using MCP protocol Java SDK)
+
